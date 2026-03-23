@@ -1,0 +1,24 @@
+# Compiled Objects
+*.o
+*.obj
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Visual Studio / IDEs
+.vscode/
+.vs/
+*.sln
+*.vcxproj
+*.vcxproj.user
+*.filters
+.idea/
+
+# macOS
+.DS_Store
+
+# build directories
+build/
+bin/
+out/
