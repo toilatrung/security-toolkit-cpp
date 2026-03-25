@@ -7,7 +7,7 @@ using namespace std;
 
 bool validate_password(const string& password) {
     if (password.length() < 8) {
-        cout << "fail (length < 8)\n";
+        cout << "Insecure: Length is less than 8 characters.\n";
         return false;
     }
     
@@ -23,29 +23,35 @@ bool validate_password(const string& password) {
     }
     
     if (!has_lower || !has_upper || !has_digit || !has_special) {
-        cout << "fail (missing required character types)\n";
+        cout << "Insecure: Missing one or more required character categories.\n";
         return false;
     }
     
+    // Check for patterns like 'aaaa'
     for (size_t i = 0; i + 3 < password.length(); ++i) {
         if (password[i] == password[i+1] && password[i+1] == password[i+2] && password[i+2] == password[i+3]) {
-            cout << "fail (repeating character pattern detected)\n";
+            cout << "Insecure: Contains predictable patterns (repeated characters).\n";
             return false;
         }
-        if (password[i] == password[i+2] && password[i+1] == password[i+3]) {
-            cout << "fail (repeating sequence pattern detected)\n";
+    }
+
+    // Check for patterns like '121212'
+    for (size_t i = 0; i + 5 < password.length(); ++i) {
+        if (password[i] == password[i+2] && password[i+2] == password[i+4] &&
+            password[i+1] == password[i+3] && password[i+3] == password[i+5]) {
+            cout << "Insecure: Contains predictable patterns (repeated sequences).\n";
             return false;
         }
     }
     
-    vector<string> blacklist = {"Password123!", "Admin1234@", "Qwerty1234!"};
+    vector<string> blacklist = {"12345678", "password", "qwerty"};
     for (const string& bad : blacklist) {
         if (password == bad) {
-            cout << "fail (found in blacklist)\n";
+            cout << "Insecure: Found in a blacklist of common passwords.\n";
             return false;
         }
     }
     
-    cout << "success (password is strong)\n";
+    cout << "Secure: Password passes all tests.\n";
     return true;
 }
